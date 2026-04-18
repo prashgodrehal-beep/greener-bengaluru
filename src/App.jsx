@@ -11,7 +11,8 @@ import {
   TrendingUp,
   AlertTriangle,
   Leaf,
-  Info
+  Info,
+  Clock
 } from 'lucide-react';
 
 const App = () => {
@@ -30,6 +31,7 @@ const App = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [pledgeCount, setPledgeCount] = useState(742918);
   const [hasPledged, setHasPledged] = useState(false);
+  const [isRegistered, setIsRegistered] = useState(false);
   const [visitorCount, setVisitorCount] = useState(0);
   const [showModal, setShowModal] = useState(false);
 
@@ -49,6 +51,11 @@ const App = () => {
       setHasPledged(true);
       setShowModal(true);
     }
+  };
+
+  const handleRegister = (e) => {
+    e.preventDefault();
+    setIsRegistered(true);
   };
 
   return (
@@ -288,8 +295,11 @@ const App = () => {
                 <div className="bg-green-400/20 p-6 rounded-3xl border-2 border-green-300 inline-block">
                   <CheckCircle2 size={64} className="text-white mx-auto" />
                 </div>
-                <h3 className="text-4xl font-black tracking-tighter uppercase">Commitment Locked</h3>
-                <p className="text-green-50 text-xl font-medium">You are citizen <span className="font-black underline decoration-green-300">#{pledgeCount.toLocaleString()}</span>. We will notify you of the first planting drive.</p>
+                <h3 className="text-4xl font-black tracking-tighter uppercase">Commitment Noted</h3>
+                <p className="text-green-50 text-xl font-medium max-w-md mx-auto">
+                  Thank you, citizen <span className="font-black underline decoration-green-300">#{pledgeCount.toLocaleString()}</span>.
+                  Your stand is noted. Please come back for further updates as we launch the planting phase.
+                </p>
                 <div className="flex gap-4 justify-center">
                   <button className="bg-white/20 hover:bg-white/30 px-8 py-4 rounded-2xl font-black flex items-center gap-3 transition-colors text-sm uppercase">
                     <Share2 size={18} /> Challenge Friends
@@ -332,18 +342,39 @@ const App = () => {
           <div className="absolute top-0 right-0 p-8 opacity-10">
             <TreePine size={120} />
           </div>
-          <h3 className="text-3xl font-black mb-8 uppercase tracking-tight relative z-10">Join the Field Force</h3>
-          <form className="space-y-6 relative z-10" onSubmit={(e) => e.preventDefault()}>
-            <div>
-              <input type="text" className="w-full bg-slate-800 border-none rounded-2xl p-5 text-white placeholder:text-slate-500 font-bold focus:ring-4 focus:ring-green-600/50 transition-all" placeholder="Full Name" />
+
+          {!isRegistered ? (
+            <>
+              <h3 className="text-3xl font-black mb-8 uppercase tracking-tight relative z-10">Join the Field Force</h3>
+              <form className="space-y-6 relative z-10" onSubmit={handleRegister}>
+                <div>
+                  <input required type="text" className="w-full bg-slate-800 border-none rounded-2xl p-5 text-white placeholder:text-slate-500 font-bold focus:ring-4 focus:ring-green-600/50 transition-all" placeholder="Full Name" />
+                </div>
+                <div>
+                  <input required type="text" className="w-full bg-slate-800 border-none rounded-2xl p-5 text-white placeholder:text-slate-500 font-bold focus:ring-4 focus:ring-green-600/50 transition-all" placeholder="Ward / Neighborhood" />
+                </div>
+                <button type="submit" className="w-full bg-green-600 hover:bg-green-500 text-white font-black py-5 rounded-2xl transition-all shadow-xl shadow-green-900/20 text-lg uppercase tracking-widest">
+                  REGISTER FOR ACTION
+                </button>
+              </form>
+            </>
+          ) : (
+            <div className="text-center py-12 relative z-10">
+              <div className="bg-green-600/20 p-6 rounded-3xl border-2 border-green-500 inline-block mb-8">
+                <Clock size={48} className="text-green-400 mx-auto" />
+              </div>
+              <h3 className="text-3xl font-black mb-4 uppercase tracking-tight">Details Noted</h3>
+              <p className="text-slate-400 text-lg font-medium leading-relaxed">
+                We have captured your interest. Please come back later for further updates on local ward coordination and planting dates.
+              </p>
+              <button
+                onClick={() => setIsRegistered(false)}
+                className="mt-8 text-slate-500 hover:text-white transition-colors text-sm font-bold uppercase tracking-widest"
+              >
+                ← Register another member
+              </button>
             </div>
-            <div>
-              <input type="text" className="w-full bg-slate-800 border-none rounded-2xl p-5 text-white placeholder:text-slate-500 font-bold focus:ring-4 focus:ring-green-600/50 transition-all" placeholder="Ward / Neighborhood" />
-            </div>
-            <button className="w-full bg-green-600 hover:bg-green-500 text-white font-black py-5 rounded-2xl transition-all shadow-xl shadow-green-900/20 text-lg uppercase tracking-widest">
-              REGISTER FOR ACTION
-            </button>
-          </form>
+          )}
         </div>
       </section>
 
@@ -372,9 +403,9 @@ const App = () => {
             <div className="w-24 h-24 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-inner">
               <CheckCircle2 size={48} />
             </div>
-            <h2 className="text-4xl font-black text-slate-900 mb-6 uppercase tracking-tighter">You are now a Guardian.</h2>
+            <h2 className="text-4xl font-black text-slate-900 mb-6 uppercase tracking-tighter">Commitment Noted.</h2>
             <p className="text-slate-600 mb-10 text-lg leading-relaxed font-medium">
-              Your pledge has been documented. In behavioral science, consistency follows commitment. You are now part of the force that will bring the green back.
+              Your pledge has been noted. We are documenting every citizen taking a stand. Please return for further updates as we begin the 10 Million Tree Mission.
             </p>
             <button
               onClick={() => setShowModal(false)}
